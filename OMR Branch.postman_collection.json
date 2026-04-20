@@ -1,0 +1,767 @@
+{
+	"info": {
+		"_postman_id": "452605ea-47b7-4c41-b75a-9cec4ea7c500",
+		"name": "OMR Branch",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40091779"
+	},
+	"item": [
+		{
+			"name": "Login",
+			"item": [
+				{
+					"name": "Basic Auth",
+					"request": {
+						"auth": {
+							"type": "basic",
+							"basic": [
+								{
+									"key": "password",
+									"value": "Hari@12345",
+									"type": "string"
+								},
+								{
+									"key": "username",
+									"value": "hprakash301@gmail.com",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/api/postmanBasicAuthLogin?=",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"postmanBasicAuthLogin"
+							],
+							"query": [
+								{
+									"key": "",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Address",
+			"item": [
+				{
+					"name": "Add Address",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response=pm.response.json();\r",
+									"var address_id=response.address_id;\r",
+									"pm.collectionVariables.set(\"addressId\",address_id);\r",
+									"\r",
+									"\r",
+									"pm.test(\"Status code is 200\", function () {\r",
+									"    pm.response.to.have.status(200);\r",
+									"});\r",
+									"\r",
+									"pm.test(\"Verify Address Added successfully\", function () {\r",
+									"    var jsonData = pm.response.json();\r",
+									"    pm.expect(jsonData.value).to.eql(\"Address added successfully\");\r",
+									"});"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"first_name\": \"Raj\",\r\n  \"last_name\": \"Khundra\",\r\n  \"mobile\": \"1234567898\",\r\n  \"apartment\": \"apartment\",\r\n  \"state\": 33,\r\n  \"city\": 3378,\r\n  \"country\": 101,\r\n  \"zipcode\": \"202020\",\r\n  \"address\": \"64/63 partap nagar\",\r\n  \"address_type\": \"home\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/addUserAddress",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"addUserAddress"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get address",
+					"protocolProfileBehavior": {
+						"disableBodyPruning": true
+					},
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/getUserAddress",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"getUserAddress"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Address",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"address_id\": \"{{addressId}}\",\r\n  \"first_name\": \"Raj\",\r\n  \"last_name\": \"Khundra\",\r\n  \"mobile\": \"1234567898\",\r\n  \"apartment\": \"apartment\",\r\n  \"state\": 33,\r\n  \"city\": 3378,\r\n  \"country\": 101,\r\n  \"zipcode\": \"202020\",\r\n  \"address\": \"64/63 partap nagar\",\r\n  \"address_type\": \"home\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/updateUserAddress",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"updateUserAddress"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Address",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"address_id\": \"{{addressId}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/deleteAddress",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"deleteAddress"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "State list",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"var response=pm.response.json();\r",
+									"var state_id=response.state_id;\r",
+									"\r",
+									"pm.collectionVariables.set(\"state_id\",state_id);"
+								],
+								"type": "text/javascript",
+								"packages": {}
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/api/stateList",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"stateList"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "City list",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"state_id\": \"{{state_id}}\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/cityList",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"cityList"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Set Address",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"address_id\": \"100296\",\r\n  \"cart_id\": \"21827\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/setAddress\n",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"setAddress\n"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Change Profile",
+			"item": [
+				{
+					"name": "Change Profile pic",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "profile_picture",
+									"type": "file",
+									"src": "/C:/Users/hprak/OneDrive/Pictures/Screenshots/Screenshot 2024-08-13 193644.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{URL}}/api/changeProfilePic",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"changeProfilePic"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Products",
+			"item": [
+				{
+					"name": "CategoryList",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/api/categoryList",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"categoryList"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Product list",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"category_id\": \"4\",\r\n  \"page_no\": \"0\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/productList",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"productList"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ManageFavourites",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"product_id\": \"18\",\r\n  \"product_variation_id\": \"23\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/manageUserFavourite",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"manageUserFavourite"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "getUserFavourites",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}api/getUserFavourites",
+							"host": [
+								"{{URL}}api"
+							],
+							"path": [
+								"getUserFavourites"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Product",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"text\": \"nuts\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/searchProduct",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"searchProduct"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Search Results",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"category_id\": \"4\",\r\n  \"id\": \"18\",\r\n  \"type\": \"category\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/getSearchResult\n",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"getSearchResult\n"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "cart",
+			"item": [
+				{
+					"name": "Clear cut",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/api/clearCart",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"clearCart"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Add to cart",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n  \"product_id\": \"18\",\r\n  \"product_variation_id\": \"23\",\r\n  \"type\": \"plus\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{URL}}/api/addToCart\n",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"addToCart\n"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Cart items",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Accept",
+								"value": "application/json",
+								"type": "text"
+							},
+							{
+								"key": "Authorization",
+								"value": "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsImp0aSI6IjU0MWY3Njk0NTQxYjYwMjMzNGUyYzA1ZjY0NDNiNDZkN2IzYTA0NmExNjY2ODEyOWI2NjA2ZDZjMmI4NzllZDMyNjVkOTA3MTE0MmViMWNjIn0.eyJhdWQiOiIzIiwianRpIjoiNTQxZjc2OTQ1NDFiNjAyMzM0ZTJjMDVmNjQ0M2I0NmQ3YjNhMDQ2YTE2NjY4MTI5YjY2MDZkNmMyYjg3OWVkMzI2NWQ5MDcxMTQyZWIxY2MiLCJpYXQiOjE3MzM5OTc0ODIsIm5iZiI6MTczMzk5NzQ4MiwiZXhwIjoxNzY1NTMzNDgyLCJzdWIiOiIzMDY5Iiwic2NvcGVzIjpbXX0.Gx_x4xeDf3Zc8DJAW3ZNZjSPugSiuO8FiNFqb9qqXGPkbPT3b8OUCKUAFB16kBwRF_se9zPO6ewgNe0sCM0JY0bezMhD9DmIfiXSZYBLW4YlMdELz9WZLSbKhAQIDXbGGUEIJ74PY9JQvunCAD_HcZMk-9bLh7i9k4wa6CumvczeXrRKQj02U4m8osg3_-cWNzOiovk8UlmW2XVNy_A_dmMLWoVvVlLOutJMRtZghpGTFkENL8SI6nR3Ncxvt3vo-bjxA9ts3MmHfbzYYBrlf4jZVyUOs-VlJEg0721nKCSXUAzED4lyE11O-9oxdmVSTKw_QTM_bm7DUbns2Vk_lahwhPBOTIxr5gDcop3-gFnG8WdLU-bfK4qmQEL3kHW5MYrfIjpRZa_PAstYBf45hIJd4P6rapTJi_v5x5u6quv2zGs9YH3giDFfIelT3LzPlMNjhkX8EH1KCFPm1I1HQ4mMRMInc0JLuhT72Mrf0jcnV4EUE2WA5o5XApPEz-X3a6bKkwgYgt8JxQ1knU99lTKCIrcSGGsXwzDRq6IQj1CEzqLYWvlQh-jfLGuYCDvUc0xVINHTUkbpB8nF58N0N7uBAepu1jSIsX0TiZejDx2YtbNdyphf591uFDcgywXNPaSSKBhdIFDaDAGruLOxQ9HbQee-XP3ulmVnBEkViMs",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{URL}}/api/getCartItems\n",
+							"host": [
+								"{{URL}}"
+							],
+							"path": [
+								"api",
+								"getCartItems\n"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "token",
+			"value": ""
+		},
+		{
+			"key": "addressId",
+			"value": ""
+		},
+		{
+			"key": "state_id",
+			"value": ""
+		}
+	]
+}
