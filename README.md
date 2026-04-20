@@ -1,26 +1,46 @@
-# API Automation using Postman
+# 🚀 API Automation using Postman
 
-This repository contains a Postman collection for automating API testing of the **OMR Branch API**.  
-It is designed to validate endpoints, streamline regression testing, and serve as a reusable framework for API quality assurance.
+## 📌 Project Overview
+This project demonstrates API testing and basic automation using Postman.  
+It covers validation of REST APIs including request handling, response validation, and test scripting.
 
----
-
-## 📖 Overview
-API testing is a critical part of ensuring reliable backend services. This Postman collection provides:
-- Organized test cases for multiple endpoints
-- Automated validation of responses
-- Easy reusability for regression and smoke testing
-- A foundation for integrating API tests into CI/CD pipelines
+The goal of this project is to showcase practical knowledge of API testing and automation workflows.
 
 ---
 
-## 🚀 Getting Started
+## 🛠️ Tools & Technologies
+- Postman
+- REST APIs
+- JSON
+- JavaScript (Postman test scripts)
+- Newman (for CLI execution - planned)
 
-### Prerequisites
-- Install [Postman](https://www.postman.com/downloads/)
-- (Optional) Set up environment variables for base URL, authentication tokens, etc.
+---
 
-### Importing the Collection
-1. Clone this repository:
-   ```bash
-   git clone https://github.com/Hariprakash-R-2410/API-Automation-using-Postman.git
+## 📂 Project Structure
+- Postman Collection (API requests & tests)
+- Environment file (if applicable)
+- Test scripts inside Postman
+
+---
+
+## ✅ Test Scenarios Covered
+- Validate GET API requests (status code, response body)
+- Validate POST API requests (data creation)
+- Status code validation (200, 201, etc.)
+- Response time validation
+- JSON response validation
+- Basic negative testing (invalid inputs)
+
+---
+
+## 🧪 Sample Test Script (Postman)
+```javascript
+pm.test("Status code is 200", function () {
+    pm.response.to.have.status(200);
+});
+
+pm.test("Response has required field", function () {
+    var jsonData = pm.response.json();
+    pm.expect(jsonData).to.have.property("id");
+});
